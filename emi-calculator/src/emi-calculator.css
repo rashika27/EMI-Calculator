@@ -1,0 +1,440 @@
+.emi {
+  --brand-900: #142f56;
+  --brand-800: #183a6b;
+  --brand-700: #1d4785;
+  --brand-600: #2457a3;
+  --brand-100: #d9e5f5;
+  --brand-50: #eef4fb;
+  --accent-800: #155437;
+  --accent-200: #a6dfc0;
+  --accent-50: #ecf8f1;
+  --error: #e3342f;
+  --white: #ffffff;
+
+  /* One spacing scale, used everywhere below. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --radius-sm: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--brand-900);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- heading above the card ---------- */
+
+.emi-intro {
+  margin-bottom: var(--space-6);
+}
+
+.emi-title {
+  margin: 0 0 var(--space-2);
+  color: var(--brand-900);
+  font-size: clamp(1.875rem, 1.2rem + 2.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.emi-subtitle {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--brand-700);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* ---------- card ---------- */
+
+.emi-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-7);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  /* Soft, brand-tinted shadow instead of an outline: the card lifts off the
+     page rather than being fenced in. */
+  box-shadow:
+    0 1px 2px rgba(20, 47, 86, 0.04),
+    0 12px 32px -8px rgba(20, 47, 86, 0.12);
+}
+
+/* ---------- form ---------- */
+
+.emi-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.emi-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--brand-900);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.emi-control {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 48px;
+  background: var(--white);
+  border: 1px solid var(--brand-100);
+  border-radius: var(--radius-sm);
+}
+
+.emi-control:focus-within {
+  border-color: var(--brand-600);
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+.is-invalid .emi-control {
+  border-color: var(--error);
+}
+
+.emi-control input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--brand-900);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.emi-affix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.emi-affix:first-child {
+  padding-right: 0;
+}
+
+.emi-affix:last-child {
+  padding-left: 0;
+}
+
+.emi-error {
+  margin: var(--space-2) 0 0;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.emi-unit {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 4px;
+  border-left: 1px solid var(--brand-100);
+}
+
+.emi-unit-btn {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--brand-700);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.emi-unit-btn[aria-pressed='true'] {
+  background: var(--brand-700);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.emi-unit-btn:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 1px;
+}
+
+/* ---------- range sliders ---------- */
+
+.emi-range {
+  --track: 6px;
+  --thumb: 20px;
+
+  display: block;
+  width: 100%;
+  height: 24px; /* WCAG 2.2 minimum target size */
+  margin: var(--space-3) 0 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* The filled part of the track comes from --fill, set inline per slider.
+   It's a hard colour stop, not a visible gradient. */
+.emi-range::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--brand-600) var(--fill),
+    var(--brand-100) var(--fill)
+  );
+}
+
+.emi-range::-moz-range-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--brand-100);
+}
+
+.emi-range::-moz-range-progress {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--brand-600);
+}
+
+.emi-range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 2px solid var(--brand-600);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.emi-range::-moz-range-thumb {
+  width: calc(var(--thumb) - 4px);
+  height: calc(var(--thumb) - 4px);
+  border: 2px solid var(--brand-600);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.emi-range:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.emi-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+  color: var(--brand-700);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden, still read by screen readers ("₹1,000 to ₹10 crore"). */
+.emi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- results ---------- */
+
+.emi-result {
+  align-self: start;
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--accent-50);
+  border-radius: var(--radius-lg);
+  color: var(--accent-800);
+  /* The EMI figure sizes itself against this box, not the viewport. */
+  container-type: inline-size;
+}
+
+.emi-result-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.emi-figure {
+  margin: var(--space-1) 0 var(--space-5);
+  /* vw fallback, then container units: about 24px in a narrow card, 40px max. */
+  font-size: clamp(1.5rem, 0.5rem + 5vw, 2.5rem);
+  font-size: clamp(1.5rem, 12cqi, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.emi-totals {
+  margin: 0 0 var(--space-5);
+}
+
+.emi-totals > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--accent-200);
+}
+
+.emi-totals dt,
+.emi-totals dd {
+  min-width: 0;
+}
+
+.emi-totals dd {
+  margin: 0;
+  margin-left: auto;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.emi-split {
+  display: flex;
+  height: 8px;
+  background: var(--accent-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.emi-split-principal {
+  background: var(--accent-800);
+  transition: width 200ms ease-out;
+}
+
+.emi-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+}
+
+.emi-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.emi-key-principal {
+  background: var(--accent-800);
+}
+
+.emi-key-interest {
+  background: var(--accent-200);
+  box-shadow: inset 0 0 0 1px var(--accent-800);
+}
+
+.emi-note,
+.emi-placeholder {
+  margin: var(--space-4) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.emi-placeholder {
+  margin: 0;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 900px) {
+  .emi-card {
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .emi-result {
+    padding: var(--space-5);
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .emi-intro {
+    margin-bottom: var(--space-5);
+    padding: 0 var(--space-1);
+  }
+
+  .emi-subtitle {
+    font-size: 1rem;
+  }
+
+  .emi-card {
+    /* minmax(0, 1fr), not 1fr: a plain 1fr column won't shrink below its
+       widest content, which is how long figures push the page sideways. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .emi-result {
+    padding: var(--space-4);
+  }
+
+  .emi-unit-btn {
+    padding: 0 var(--space-2);
+  }
+}
+
+/* Very narrow phones: give the number the whole row, toggle goes underneath. */
+@media (max-width: 360px) {
+  .emi-control:has(.emi-unit) {
+    flex-wrap: wrap;
+  }
+
+  .emi-control:has(.emi-unit) input {
+    flex-basis: 100%;
+    min-height: 44px;
+  }
+
+  .emi-unit {
+    flex-basis: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--brand-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi * {
+    transition: none !important;
+  }
+}
