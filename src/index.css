@@ -1,0 +1,37 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font: 16px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #142f56;
+  background: #eef4fb;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+/* Thin brand strip across the very top of the page. */
+body::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #1d4785 0%, #2457a3 50%, #183a6b 100%);
+}
+
+.page {
+  width: 100%;
+  min-height: calc(100vh - 4px); /* leave room for the top strip */
+  padding: 3rem 1rem;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 12px;
+  }
+}
